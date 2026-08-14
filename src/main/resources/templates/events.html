@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Evenements - Inscription</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>Application d'inscription a un evenement</h1>
+    <div>
+        Connecte en tant que <strong th:text="${currentUser.username}">user</strong>
+        <span class="badge" th:classappend="${isAdmin} ? 'admin' : ''"
+              th:text="${currentUser.role}">USER</span>
+    </div>
+</header>
+
+<div class="container">
+    <div th:if="${isAdmin}" style="margin-bottom: 16px;">
+        <a class="button" th:href="@{/events/new}">+ Nouvel evenement</a>
+    </div>
+
+    <div class="card" th:each="event : ${events}">
+        <h2 th:text="${event.title}">Titre</h2>
+        <p th:text="${event.description}">Description</p>
+        <p>
+            <strong>Lieu :</strong> <span th:text="${event.location}"></span><br>
+            <strong>Date :</strong> <span th:text="${#temporals.format(event.eventDate, 'dd/MM/yyyy HH:mm')}"></span>
+        </p>
+        <a class="button" th:href="@{'/events/' + ${event.id}}">Voir / S'inscrire</a>
+        <form th:if="${isAdmin}" class="inline" th:action="@{'/events/' + ${event.id} + '/delete'}" method="post">
+            <button type="submit" class="button danger">Supprimer</button>
+        </form>
+    </div>
+
+    <p th:if="${#lists.isEmpty(events)}">Aucun evenement disponible pour le moment.</p>
+</div>
+</body>
+</html>

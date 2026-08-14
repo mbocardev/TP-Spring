@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${event.title}">Evenement</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>Details de l'evenement</h1>
+    <a class="button" th:href="@{/events}">&larr; Retour</a>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2 th:text="${event.title}">Titre</h2>
+        <p th:text="${event.description}">Description</p>
+        <p>
+            <strong>Lieu :</strong> <span th:text="${event.location}"></span><br>
+            <strong>Date :</strong> <span th:text="${#temporals.format(event.eventDate, 'dd/MM/yyyy HH:mm')}"></span>
+        </p>
+
+        <form th:if="${!alreadyRegistered}" th:action="@{'/events/' + ${event.id} + '/register'}" method="post">
+            <button type="submit" class="button">S'inscrire a cet evenement</button>
+        </form>
+        <p th:if="${alreadyRegistered}"><em>Vous etes deja inscrit(e) a cet evenement.</em></p>
+    </div>
+
+    <div class="card">
+        <h3>Participants inscrits (<span th:text="${#lists.size(registrations)}">0</span>)</h3>
+        <table>
+            <thead>
+            <tr><th>Utilisateur</th><th>Role</th><th>Date d'inscription</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="reg : ${registrations}">
+                <td th:text="${reg.user.username}"></td>
+                <td th:text="${reg.user.role}"></td>
+                <td th:text="${#temporals.format(reg.registeredAt, 'dd/MM/yyyy HH:mm')}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
