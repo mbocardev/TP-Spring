@@ -2,7 +2,7 @@
 
 Application d'inscription à un événement, réalisée avec **Spring Boot 3 / Spring Security / Spring Data JPA**.
 
-exigences du TP :
+exigences du TP:
 
 1. Ajout de l'authentification dans l'application d'inscription à un événement.
 2. Authentification **HTTP Basic** pour l'application web (pages Thymeleaf).
